@@ -1,14 +1,28 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const aeonikRegular = localFont({
+  src: "../../public/fonts/aeonik/Aeonik-Regular.ttf",
+  variable: "--font-aeonik-regular",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const aeonikMedium = localFont({
+  src: "../../public/fonts/aeonik/Aeonik-Medium.ttf",
+  variable: "--font-aeonik-medium",
+  display: "swap",
+});
+
+const aeonikBold = localFont({
+  src: "../../public/fonts/aeonik/Aeonik-Bold.ttf",
+  variable: "--font-aeonik-bold",
+  display: "swap",
+});
+
+const aeonikLight = localFont({
+  src: "../../public/fonts/aeonik/Aeonik-Light.ttf",
+  variable: "--font-aeonik-light",
+  display: "swap",
 });
 
 export const metadata = {
@@ -20,7 +34,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`bg-white ${aeonikRegular.variable} ${aeonikMedium.variable} ${aeonikBold.variable} ${aeonikLight.variable} antialiased`}
       >
         {children}
       </body>
